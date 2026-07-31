@@ -1,33 +1,37 @@
+// ══════════════════════════════════════════════════════════════
+//  FurniCraft — Login / Signup Logic (Supabase Auth)
+// ══════════════════════════════════════════════════════════════
+
 /* ─── Particles ─── */
-(function(){
+(function () {
   const c = document.getElementById('particles');
   if (!c) return;
-  for(let i=0;i<22;i++){
-    const p=document.createElement('div'); p.className='particle';
-    const s=Math.random()*6+2;
-    p.style.cssText=`width:${s}px;height:${Math.random()>.7?s*2:s}px;
-      left:${Math.random()*100}%;
-      animation-delay:${Math.random()*18}s;
-      animation-duration:${Math.random()*14+16}s;
-      --op:${Math.random()*.35+.08}`;
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div'); p.className = 'particle';
+    const s = Math.random() * 6 + 2;
+    p.style.cssText = `width:${s}px;height:${Math.random() > .7 ? s * 2 : s}px;
+      left:${Math.random() * 100}%;
+      animation-delay:${Math.random() * 18}s;
+      animation-duration:${Math.random() * 14 + 16}s;
+      --op:${Math.random() * .35 + .08}`;
     c.appendChild(p);
   }
 })();
 
 /* ─── Lang picker ─── */
-const langBtn=document.getElementById('langBtn');
-const langDrop=document.getElementById('langDrop');
+const langBtn = document.getElementById('langBtn');
+const langDrop = document.getElementById('langDrop');
 if (langBtn && langDrop) {
-  langBtn.addEventListener('click',e=>{e.stopPropagation();langDrop.classList.toggle('open');});
-  document.addEventListener('click',()=>langDrop.classList.remove('open'));
+  langBtn.addEventListener('click', e => { e.stopPropagation(); langDrop.classList.toggle('open'); });
+  document.addEventListener('click', () => langDrop.classList.remove('open'));
 }
-function setLang(el){ if (langDrop) langDrop.classList.remove('open'); }
+function setLang(el) { if (langDrop) langDrop.classList.remove('open'); }
 
 /* ─── Tab switch ─── */
-function switchTab(tab){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  if(tab==='login'){
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  if (tab === 'login') {
     document.getElementById('tabLogin').classList.add('active');
     document.getElementById('panelLogin').classList.add('active');
   } else {
@@ -37,41 +41,36 @@ function switchTab(tab){
 }
 
 /* ─── Email validation ─── */
-function isEmail(email){ return /^[a-zA-Z0-9._%+\-]+@gmail\.com$/i.test(email.trim()); }
+function isEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()); }
 
-function validateEmail(input, hintId){
+function validateEmail(input, hintId) {
   const val = input.value.trim();
   const hint = document.getElementById(hintId);
-  if(!val){ input.className=''; hint.textContent=''; hint.className='hint'; return false; }
-  if(!val.includes('@')){
-    input.className='invalid'; hint.textContent='Enter a complete email address.';
-    hint.className='hint error'; return false;
+  if (!val) { input.className = ''; hint.textContent = ''; hint.className = 'hint'; return false; }
+  if (!isEmail(val)) {
+    input.className = 'invalid'; hint.textContent = 'Enter a valid email address.';
+    hint.className = 'hint error'; return false;
   }
-  if(!val.toLowerCase().endsWith('@gmail.com')){
-    input.className='invalid';
-    hint.innerHTML='<i class="fas fa-circle-exclamation"></i> Only @gmail.com addresses are allowed.';
-    hint.className='hint error'; return false;
-  }
-  input.className='valid';
-  hint.innerHTML='<i class="fas fa-check-circle"></i> Valid Email address.';
-  hint.className='hint success'; return true;
+  input.className = 'valid';
+  hint.innerHTML = '<i class="fas fa-check-circle"></i> Valid Email address.';
+  hint.className = 'hint success'; return true;
 }
 
-function validateName(input, hintId){
+function validateName(input, hintId) {
   const hint = document.getElementById(hintId);
-  if(input.value.trim().length < 2){
-    hint.textContent='Please enter your full name.'; hint.className='hint error';
+  if (input.value.trim().length < 2) {
+    hint.textContent = 'Please enter your full name.'; hint.className = 'hint error';
   } else {
-    hint.textContent=''; hint.className='hint';
+    hint.textContent = ''; hint.className = 'hint';
   }
 }
 
 /* ─── Password toggle ─── */
-function togglePass(id, btn){
-  const inp=document.getElementById(id);
-  const icon=btn.querySelector('i');
-  inp.type=inp.type==='password'?'text':'password';
-  icon.className=inp.type==='password'?'fas fa-eye':'fas fa-eye-slash';
+function togglePass(id, btn) {
+  const inp = document.getElementById(id);
+  const icon = btn.querySelector('i');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  icon.className = inp.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
 }
 
 function updatePassIndicator(inp, indId) {
@@ -79,7 +78,6 @@ function updatePassIndicator(inp, indId) {
   const reqSpan = container.querySelector('.pass-requirement');
   const min = parseInt(reqSpan.getAttribute('data-min'));
   const len = inp.value.length;
-  
   if (len === 0) {
     reqSpan.innerHTML = `<i class="fas fa-circle-exclamation"></i> ${len}/${min} characters (${min} more needed)`;
     reqSpan.classList.remove('met');
@@ -103,333 +101,174 @@ function checkCaps(e, indId) {
 }
 
 /* ─── Strength meter ─── */
-function checkStrength(inp){
-  const v=inp.value;
-  let score=0;
-  if(v.length>=8) score++;
-  if(/[A-Z]/.test(v)) score++;
-  if(/[0-9]/.test(v)) score++;
-  if(/[^A-Za-z0-9]/.test(v)) score++;
-  const colors=['','#C0392B','#E67E22','#F1C40F','#27AE60'];
-  const labels=['','Weak','Fair','Good','Strong'];
-  for(let i=1;i<=4;i++){
-    document.getElementById('seg'+i).style.background=i<=score?colors[score]:'rgba(122,78,45,.15)';
+function checkStrength(inp) {
+  const v = inp.value;
+  let score = 0;
+  if (v.length >= 8) score++;
+  if (/[A-Z]/.test(v)) score++;
+  if (/[0-9]/.test(v)) score++;
+  if (/[^A-Za-z0-9]/.test(v)) score++;
+  const colors = ['', '#C0392B', '#E67E22', '#F1C40F', '#27AE60'];
+  const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('seg' + i).style.background = i <= score ? colors[score] : 'rgba(122,78,45,.15)';
   }
-  document.getElementById('strengthLabel').textContent=v?labels[score]||'':'';
-  document.getElementById('strengthLabel').style.color=colors[score]||'var(--text-muted)';
+  document.getElementById('strengthLabel').textContent = v ? labels[score] || '' : '';
+  document.getElementById('strengthLabel').style.color = colors[score] || 'var(--text-muted)';
 }
 
 /* ─── Confirm match ─── */
-function checkMatch(){
-  const p=document.getElementById('signupPass').value;
-  const c=document.getElementById('signupPassConfirm').value;
-  const h=document.getElementById('matchHint');
-  if(!c){h.textContent='';return;}
-  if(p===c){h.innerHTML='<i class="fas fa-check-circle"></i> Passwords match.';h.className='hint success';}
-  else{h.innerHTML='<i class="fas fa-circle-exclamation"></i> Passwords do not match.';h.className='hint error';}
-}
-
-/* ─── Verification Validation ─── */
-let faceStream = null;
-let selfieCaptured = false;
-
-async function startCamera() {
-  const pre = document.getElementById('facePreCapture');
-  const active = document.getElementById('faceCameraActive');
-  const post = document.getElementById('facePostCapture');
-  const error = document.getElementById('faceErrorCapture');
-  const scan = document.getElementById('faceScanning');
-  const video = document.getElementById('faceVideo');
-
-  try {
-    faceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
-    video.srcObject = faceStream;
-    pre.style.display = 'none';
-    if(post) post.style.display = 'none';
-    if(error) error.style.display = 'none';
-    if(scan) scan.style.display = 'none';
-    active.style.display = 'flex';
-  } catch (err) {
-    alert("Camera access denied or unavailable. Please check your permissions.");
-    console.error(err);
-  }
-}
-
-function stopCamera() {
-  if (faceStream) {
-    faceStream.getTracks().forEach(track => track.stop());
-    faceStream = null;
-  }
-  document.getElementById('faceCameraActive').style.display = 'none';
-  if(!selfieCaptured) document.getElementById('facePreCapture').style.display = 'flex';
-}
-
-function captureSelfie() {
-  const video = document.getElementById('faceVideo');
-  const canvas = document.getElementById('faceCanvas');
-  
-  canvas.width = video.videoWidth;
-  canvas.height = video.videoHeight;
-  canvas.getContext('2d').drawImage(video, 0, 0);
-  
-  // Start AI Scanning Simulation
-  document.getElementById('faceCameraActive').style.display = 'none';
-  document.getElementById('faceScanning').style.display = 'flex';
-  
-  if (faceStream) {
-    faceStream.getTracks().forEach(track => track.stop());
-    faceStream = null;
-  }
-  
-  setTimeout(() => {
-      document.getElementById('faceScanning').style.display = 'none';
-      
-      // Simulate 30% chance of AI failure, 70% success
-      const isSuccess = Math.random() > 0.3;
-      
-      if (isSuccess) {
-          selfieCaptured = true;
-          document.getElementById('facePostCapture').style.display = 'flex';
-      } else {
-          selfieCaptured = false;
-          document.getElementById('faceErrorCapture').style.display = 'flex';
-      }
-      validateSignupForm();
-  }, 2500); // 2.5 second scan
-}
-
-function retakeSelfie() {
-  selfieCaptured = false;
-  validateSignupForm();
-  startCamera();
-}
-
-function updateFileLabel(inputId, labelId) {
-  const file = document.getElementById(inputId).files[0];
-  const label = document.getElementById(labelId);
-  if (file) {
-    label.textContent = file.name;
-    label.style.color = 'var(--text-dark)';
-  } else {
-    label.textContent = 'Choose file (JPG, PNG)';
-    label.style.color = 'var(--text-muted)';
-  }
+function checkMatch() {
+  const p = document.getElementById('signupPass').value;
+  const c = document.getElementById('signupPassConfirm').value;
+  const h = document.getElementById('matchHint');
+  if (!c) { h.textContent = ''; return; }
+  if (p === c) { h.innerHTML = '<i class="fas fa-check-circle"></i> Passwords match.'; h.className = 'hint success'; }
+  else { h.innerHTML = '<i class="fas fa-circle-exclamation"></i> Passwords do not match.'; h.className = 'hint error'; }
 }
 
 function validateSignupForm() {
   const tosChecked = document.getElementById('tosCheck').checked;
-  const idUploaded = document.getElementById('signupIdUpload').files.length > 0;
-  
-  document.getElementById('signupBtn').disabled = !(tosChecked && idUploaded && selfieCaptured);
+  // ID upload & selfie are optional — only TOS required for basic signup
+  document.getElementById('signupBtn').disabled = !tosChecked;
 }
 
 /* ─── Alerts ─── */
-function showAlert(id, msgId, msg){ document.getElementById(id).classList.remove('hidden'); document.getElementById(msgId).textContent=' '+msg; }
-function hideAlert(id){ document.getElementById(id).classList.add('hidden'); }
+function showAlert(id, msgId, msg) { document.getElementById(id).classList.remove('hidden'); document.getElementById(msgId).textContent = ' ' + msg; }
+function hideAlert(id) { document.getElementById(id).classList.add('hidden'); }
 
-/* ─── OTP state ─── */
-let currentEmail='';
-let currentMode=''; // 'login' | 'signup'
-let demoOtp='';
-let timerInterval=null;
+/* ─── Loading state on button ─── */
+function setLoading(btnId, loading, label = '') {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.disabled = loading;
+  btn.innerHTML = loading
+    ? '<i class="fas fa-spinner fa-spin"></i> Please wait…'
+    : label;
+}
 
-/* ─── Send OTP (login) ─── */
-function handleLogin(){
-  const email=document.getElementById('loginEmail').value.trim();
-  const pass=document.getElementById('loginPass').value;
+/* ══════════════════════════════════════════════════════════════
+   LOGIN — Supabase Auth
+══════════════════════════════════════════════════════════════ */
+async function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
   hideAlert('loginAlert');
 
-  if(!isEmail(email)){ showAlert('loginAlert','loginAlertMsg','Please enter a valid @gmail.com address.'); return; }
-  if(pass.length<8){ showAlert('loginAlert','loginAlertMsg','Password must be at least 8 characters.'); return; }
+  if (!isEmail(email)) { showAlert('loginAlert', 'loginAlertMsg', 'Please enter a valid email address.'); return; }
+  if (pass.length < 8) { showAlert('loginAlert', 'loginAlertMsg', 'Password must be at least 8 characters.'); return; }
 
-  currentEmail=email; currentMode='login';
-  triggerOtp(email);
+  setLoading('loginSubmitBtn', true);
+
+  const { data, error } = await authSignIn({ email, password: pass });
+
+  setLoading('loginSubmitBtn', false, '<i class="fas fa-sign-in-alt"></i> Sign In');
+
+  if (error) {
+    showAlert('loginAlert', 'loginAlertMsg', error.message || 'Invalid email or password.');
+    return;
+  }
+
+  // Store display name
+  const user = data.user;
+  const name = user.user_metadata?.full_name || email.split('@')[0];
+  localStorage.setItem('currentUserEmail', email);
+  localStorage.setItem('currentUserName', name);
+  sessionStorage.setItem('username', name);
+
+  // Show success panel
+  document.getElementById('tabsRow').style.display = 'none';
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const s = document.getElementById('panelSuccess');
+  if (s) {
+    s.classList.add('active');
+    const title = document.getElementById('successTitle');
+    const msg = document.getElementById('successMsg');
+    if (title) title.textContent = 'Welcome Back!';
+    if (msg) msg.textContent = `Good to see you, ${name.split(' ')[0]}! Redirecting to your dashboard…`;
+  }
+  setTimeout(() => { const pb = document.getElementById('progressBar'); if (pb) pb.style.width = '100%'; }, 50);
+  setTimeout(() => { window.location.href = 'steps.html'; }, 2800);
 }
 
-/* ─── Send OTP (signup) ─── */
-function handleSignup(){
-  const name=document.getElementById('signupName').value.trim();
-  const email=document.getElementById('signupEmail').value.trim();
-  const pass=document.getElementById('signupPass').value;
-  const passC=document.getElementById('signupPassConfirm').value;
+/* ══════════════════════════════════════════════════════════════
+   SIGNUP — Supabase Auth
+══════════════════════════════════════════════════════════════ */
+async function handleSignup() {
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pass = document.getElementById('signupPass').value;
+  const passC = document.getElementById('signupPassConfirm').value;
   hideAlert('signupAlert');
 
-  if(name.length<2){ showAlert('signupAlert','signupAlertMsg','Please enter your full name.'); return; }
-  if(!isEmail(email)){ showAlert('signupAlert','signupAlertMsg','Please enter a valid @gmail.com address.'); return; }
-  if(pass.length<8){ showAlert('signupAlert','signupAlertMsg','Password must be at least 8 characters.'); return; }
-  if(pass!==passC){ showAlert('signupAlert','signupAlertMsg','Passwords do not match.'); return; }
-  if(!document.getElementById('signupIdUpload').files.length){ showAlert('signupAlert','signupAlertMsg','Please upload a valid ID.'); return; }
-  if(!selfieCaptured){ showAlert('signupAlert','signupAlertMsg','Please complete live face verification.'); return; }
-  if(!document.getElementById('tosCheck').checked){ showAlert('signupAlert','signupAlertMsg','You must accept the Terms & Conditions.'); return; }
+  if (name.length < 2) { showAlert('signupAlert', 'signupAlertMsg', 'Please enter your full name.'); return; }
+  if (!isEmail(email)) { showAlert('signupAlert', 'signupAlertMsg', 'Please enter a valid email address.'); return; }
+  if (pass.length < 8) { showAlert('signupAlert', 'signupAlertMsg', 'Password must be at least 8 characters.'); return; }
+  if (pass !== passC) { showAlert('signupAlert', 'signupAlertMsg', 'Passwords do not match.'); return; }
+  if (!document.getElementById('tosCheck').checked) { showAlert('signupAlert', 'signupAlertMsg', 'You must accept the Terms & Conditions.'); return; }
 
-  currentEmail=email; currentMode='signup';
-  triggerOtp(email);
-}
+  setLoading('signupBtn', true);
 
-/* ─── Show OTP panel ─── */
-function triggerOtp(email){
-  // Generate demo 6-digit code
-  demoOtp = String(Math.floor(100000 + Math.random()*900000));
-  console.log('%c[FurniCraft DEMO] OTP for '+email+': '+demoOtp,'color:#7A4E2D;font-size:14px;font-weight:bold;');
+  const { data: signupData, error: signupError } = await authSignUp({ email, password: pass, fullName: name });
 
-  document.getElementById('otpTarget').textContent = email;
-  document.querySelectorAll('.otp-box').forEach(b=>{ b.value=''; b.type='password'; b.className='otp-box'; });
-  document.getElementById('otpEyeIcon').className='fas fa-eye';
-  hideAlert('otpAlert');
-
-  // Hide tabs + show OTP
-  document.getElementById('tabsRow').style.display='none';
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('panelOtp').classList.add('active');
-
-  startTimer(300);
-  document.querySelectorAll('.otp-box')[0].focus();
-}
-
-/* ─── OTP keyboard nav ─── */
-const otpBoxes = document.querySelectorAll('.otp-box');
-otpBoxes.forEach((box,i)=>{
-  box.addEventListener('input',e=>{
-    box.value=box.value.replace(/\D/g,'').slice(-1);
-    if(box.value) box.classList.add('filled'); else box.classList.remove('filled');
-    if(box.value && i<otpBoxes.length-1) otpBoxes[i+1].focus();
-  });
-  box.addEventListener('keydown',e=>{
-    if(e.key==='Backspace'&&!box.value&&i>0) otpBoxes[i-1].focus();
-    if(e.key==='ArrowLeft'&&i>0) otpBoxes[i-1].focus();
-    if(e.key==='ArrowRight'&&i<otpBoxes.length-1) otpBoxes[i+1].focus();
-  });
-  box.addEventListener('paste',e=>{
-    e.preventDefault();
-    const paste=e.clipboardData.getData('text').replace(/\D/g,'');
-    paste.split('').slice(0,6).forEach((ch,j)=>{
-      if(otpBoxes[i+j]){ otpBoxes[i+j].value=ch; otpBoxes[i+j].classList.add('filled'); }
-    });
-    const next=Math.min(i+paste.length,5);
-    otpBoxes[next].focus();
-  });
-});
-
-function pasteDemo(){
-  demoOtp.split('').forEach((ch,i)=>{ otpBoxes[i].value=ch; otpBoxes[i].classList.add('filled'); });
-  otpBoxes[5].focus();
-}
-
-let otpVisible=false;
-function toggleAllOtp(){
-  otpVisible=!otpVisible;
-  otpBoxes.forEach(b=>b.type=otpVisible?'text':'password');
-  document.getElementById('otpEyeIcon').className=otpVisible?'fas fa-eye-slash':'fas fa-eye';
-}
-
-/* ─── Timer ─── */
-function startTimer(seconds){
-  clearInterval(timerInterval);
-  let t=seconds;
-  const el=document.getElementById('timerDisplay');
-  const rb=document.getElementById('resendBtn');
-  rb.style.opacity='.4'; rb.style.pointerEvents='none';
-
-  function tick(){
-    const m=String(Math.floor(t/60)).padStart(2,'0');
-    const s=String(t%60).padStart(2,'0');
-    el.textContent=m+':'+s;
-    if(t===0){
-      clearInterval(timerInterval);
-      el.style.color='var(--error)';
-      rb.style.opacity='1'; rb.style.pointerEvents='auto';
-    } else { t--; }
+  if (signupError) {
+    setLoading('signupBtn', false, '<i class="fas fa-user-plus"></i> Create Account');
+    showAlert('signupAlert', 'signupAlertMsg', signupError.message || 'Signup failed. Please try again.');
+    return;
   }
-  tick();
-  timerInterval=setInterval(tick,1000);
-}
 
-function resendOtp(){
-  demoOtp=String(Math.floor(100000+Math.random()*900000));
-  console.log('%c[FurniCraft DEMO] New OTP: '+demoOtp,'color:#7A4E2D;font-size:14px;font-weight:bold;');
-  otpBoxes.forEach(b=>{ b.value=''; b.classList.remove('filled'); });
-  hideAlert('otpAlert');
-  document.getElementById('timerDisplay').style.color='';
-  startTimer(300);
-  // mini feedback
-  const info=document.getElementById('otpAlert');
-  info.className='alert alert-info';
-  document.getElementById('otpAlertMsg').textContent=' A new verification code has been sent to '+currentEmail;
-  info.classList.remove('hidden');
-  setTimeout(()=>{ info.classList.add('hidden'); info.className='alert alert-error hidden'; },3000);
-}
+  // Auto sign-in immediately after signup (no email verification)
+  const { data, error } = await authSignIn({ email, password: pass });
 
-/* ─── Verify ─── */
-function verifyOtp(){
-  const entered=Array.from(otpBoxes).map(b=>b.value).join('');
-  hideAlert('otpAlert');
+  setLoading('signupBtn', false, '<i class="fas fa-user-plus"></i> Create Account');
 
-  if(entered.length<6){ showAlert('otpAlert','otpAlertMsg','Please enter all 6 digits.'); return; }
+  if (error) {
+    showAlert('signupAlert', 'signupAlertMsg', error.message || 'Account created but login failed. Please sign in manually.');
+    return;
+  }
 
-  if(entered===demoOtp){
-    clearInterval(timerInterval);
-    
-    // Manage Users Database & Authentication state
-    let usersDb = JSON.parse(localStorage.getItem('users') || '[]');
-    if(!Array.isArray(usersDb)) usersDb = [];
-    
-    localStorage.setItem('currentUserEmail', currentEmail);
-    
-    if(currentMode === 'signup'){
-        const name = document.getElementById('signupName').value.trim();
-        if(name) {
-            localStorage.setItem('currentUserName', name); sessionStorage.setItem('username', name);
-            // push/update to db
-            const existing = usersDb.find(u => u.email === currentEmail);
-            if(existing) existing.name = name;
-            else usersDb.push({ email: currentEmail, name: name });
-            localStorage.setItem('users', JSON.stringify(usersDb));
-        }
-    } else {
-        // Retrieve name if they just logged in
-        const existing = usersDb.find(u => u.email === currentEmail);
-        if(existing && existing.name) {
-            localStorage.setItem('currentUserName', existing.name); sessionStorage.setItem('username', existing.name);
-        } else {
-            localStorage.removeItem('currentUserName');
-        }
-    }
-    
-    document.getElementById('tabsRow').style.display='none';
-    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-    const s=document.getElementById('panelSuccess');
+  const user = data.user;
+  const displayName = user?.user_metadata?.full_name || name;
+  localStorage.setItem('currentUserEmail', email);
+  localStorage.setItem('currentUserName', displayName);
+  sessionStorage.setItem('username', displayName);
+
+  // Show success panel and redirect
+  document.getElementById('tabsRow').style.display = 'none';
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  const s = document.getElementById('panelSuccess');
+  if (s) {
     s.classList.add('active');
-    if(currentMode==='signup'){
-      document.getElementById('successTitle').textContent='Account Created!';
-      document.getElementById('successMsg').textContent='Welcome aboard! Your FurniCraft account is ready. Redirecting…';
-    }
-    setTimeout(()=>{ document.getElementById('progressBar').style.width='100%'; },50);
-    setTimeout(()=>{ window.location.href='steps.html'; },3200);
-  } else {
-    otpBoxes.forEach(b=>{ b.value=''; b.classList.remove('filled'); });
-    otpBoxes[0].focus();
-    showAlert('otpAlert','otpAlertMsg','Incorrect code. Please try again or request a new one.');
-    document.querySelector('.otp-box').classList.add('invalid');
-    setTimeout(()=>document.querySelectorAll('.otp-box').forEach(b=>b.classList.remove('invalid')),600);
+    const title = document.getElementById('successTitle');
+    const msg = document.getElementById('successMsg');
+    if (title) title.textContent = 'Account Created!';
+    if (msg) msg.textContent = `Welcome aboard, ${displayName.split(' ')[0]}! Redirecting you now…`;
   }
+  setTimeout(() => { const pb = document.getElementById('progressBar'); if (pb) pb.style.width = '100%'; }, 50);
+  setTimeout(() => { window.location.href = 'steps.html'; }, 2000);
 }
 
-/* ─── Back ─── */
-function backToForm(){
-  clearInterval(timerInterval);
-  document.getElementById('tabsRow').style.display='flex';
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  if(currentMode==='login'){ document.getElementById('tabLogin').classList.add('active'); document.getElementById('panelLogin').classList.add('active'); }
-  else { document.getElementById('tabSignup').classList.add('active'); document.getElementById('panelSignup').classList.add('active'); }
-}
-
-/* ─── Forgot password placeholder ─── */
-function showForgot(e){
+/* ─── Forgot password ─── */
+async function showForgot(e) {
   e.preventDefault();
-  const email=document.getElementById('loginEmail').value.trim();
-  if(!isEmail(email)){ showAlert('loginAlert','loginAlertMsg','Enter your Email address above first.'); return; }
-  currentEmail=email; currentMode='login';
-  triggerOtp(email);
+  const email = document.getElementById('loginEmail').value.trim();
+  if (!isEmail(email)) { showAlert('loginAlert', 'loginAlertMsg', 'Enter your email address above first.'); return; }
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + '/login.html'
+  });
+
+  if (error) { showAlert('loginAlert', 'loginAlertMsg', error.message); return; }
+  showAlert('loginAlert', 'loginAlertMsg', `Password reset email sent to ${email}. Check your inbox.`);
+  document.getElementById('loginAlert').className = 'alert alert-info';
+}
+
+/* ─── Back to login ─── */
+function backToForm() {
+  document.getElementById('tabsRow').style.display = 'flex';
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tabLogin').classList.add('active');
+  document.getElementById('panelLogin').classList.add('active');
 }
 
 /* ─── Terms modal ─── */
@@ -437,20 +276,21 @@ const openTos = document.getElementById('openTos');
 const openPrivacy = document.getElementById('openPrivacy');
 const tosOverlay = document.getElementById('tosOverlay');
 
-if (openTos && tosOverlay) {
-  openTos.addEventListener('click',e=>{ e.preventDefault(); tosOverlay.classList.add('open'); });
-}
-if (openPrivacy && tosOverlay) {
-  openPrivacy.addEventListener('click',e=>{ e.preventDefault(); tosOverlay.classList.add('open'); });
-}
-function closeTos(){ if (tosOverlay) tosOverlay.classList.remove('open'); }
-function acceptTos(){
+if (openTos && tosOverlay) openTos.addEventListener('click', e => { e.preventDefault(); tosOverlay.classList.add('open'); });
+if (openPrivacy && tosOverlay) openPrivacy.addEventListener('click', e => { e.preventDefault(); tosOverlay.classList.add('open'); });
+function closeTos() { if (tosOverlay) tosOverlay.classList.remove('open'); }
+function acceptTos() {
   const tosCheck = document.getElementById('tosCheck');
-  const signupBtn = document.getElementById('signupBtn');
-  if (tosCheck) tosCheck.checked=true;
-  if (signupBtn) signupBtn.disabled=false;
+  if (tosCheck) { tosCheck.checked = true; }
+  validateSignupForm();
   closeTos();
 }
-if (tosOverlay) {
-  tosOverlay.addEventListener('click',e=>{ if(e.target===tosOverlay) closeTos(); });
-}
+if (tosOverlay) tosOverlay.addEventListener('click', e => { if (e.target === tosOverlay) closeTos(); });
+
+/* ─── Check if already logged in ─── */
+(async () => {
+  const session = await getSession();
+  if (session) {
+    window.location.href = 'main.html';
+  }
+})();

@@ -6,25 +6,11 @@ const SHOP_NAME = sessionStorage.getItem('selectedShopName') || 'AFMB Valeza Rat
 const COMM_KEY = `projectProposals_shop_${SHOP_ID}`;
 const CHAT_KEY = `chatMessages_shop_${SHOP_ID}`;
 
-/* ── sync logic ── */
-try {
-  const channel = new BroadcastChannel('furnicraft_updates');
-  channel.onmessage = (e) => {
-    if (e.data.type === 'order' || e.data.type === 'order_update') {
-      // If update is specifically for THIS customer
-      const myName = getCustName();
-      if (e.data.type === 'order_update' && e.data.customerName === myName) {
-        showUpdateToast(e.data.orderId, e.data.note);
-      }
-      renderDashboard();
-      updateStats();
-    }
-    if (e.data.type === 'chat') {
-      loadChat();
-      updateFabBadge();
-    }
-  };
-} catch (e) {}
+/* ── Supabase realtime channels (initialized after DOMContentLoaded) ── */
+let _realtimeOrderChannel = null;
+let _realtimeChatChannel = null;
+let _currentUserId = null;   // Set after session check
+let _dbOrders = [];          // Cache of Supabase orders
 
 function showUpdateToast(orderId, noteText) {
   const toast = document.getElementById('updateToast');
@@ -71,13 +57,12 @@ function pillLabel(st) {
   return map[st] || st?.toUpperCase() || 'Unknown';
 }
 
-/* ── customer identity (mirrors export_area's getCustName logic) ── */
+/* ── customer identity ── */
 function getCustName() {
-  const email = localStorage.getItem('currentUserEmail');
   const name = localStorage.getItem('currentUserName');
   if (name) return name;
+  const email = localStorage.getItem('currentUserEmail');
   if (email) return email.split('@')[0];
-  
   const expId = sessionStorage.getItem('currentExportId') || 'exp_unknown';
   return 'Client (' + expId.substring(0, 6) + ')';
 }
@@ -91,7 +76,26 @@ function getCustName() {
 function getAllTx() {
   const rows = [];
 
-  /* Source 1 — export_area proposals */
+  /* Source 1 — Supabase DB orders (live cache) */
+  _dbOrders.forEach(o => {
+    const details = o.customization_details || {};
+    rows.push({
+      id: o.id,
+      name: o.project_name || details.projectName || 'Custom Furniture',
+      shop: (o.shops && o.shops.name) ? o.shops.name : (o.shop_id || 'Unknown Shop'),
+      price: o.total_price ? '₱' + Number(o.total_price).toLocaleString() : '₱0',
+      status: o.status || 'pending',
+      ref: o.reference_number || '',
+      date: o.created_at || '',
+      cadState: details.cadState || null,
+      previewImage: details.previewImage || null,
+      progressUpdates: details.progressUpdates || [],
+      acceptedAt: details.acceptedAt || null,
+      source: 'supabase'
+    });
+  });
+
+  /* Source 2 — export_area localStorage proposals (legacy) */
   try {
     const proposals = JSON.parse(localStorage.getItem(COMM_KEY) || '[]');
     proposals.forEach(p => {
@@ -109,7 +113,7 @@ function getAllTx() {
     });
   } catch (e) { }
 
-  /* Source 2 — order_* keys */
+  /* Source 3 — order_* localStorage keys (legacy) */
   Object.keys(localStorage)
     .filter(k => k.startsWith('order_'))
     .forEach(k => {
@@ -618,7 +622,7 @@ function handleQuickInquiry(question, answer) {
   msgs.push({ id: Date.now(), sender: 'user', customerName: getCustName(), text: question, timestamp: new Date().toISOString() });
   localStorage.setItem(CHAT_KEY, JSON.stringify(msgs));
   
-  try { new BroadcastChannel('furnicraft_updates').postMessage({ type: 'chat' }); } catch(e) {}
+  // Supabase realtime handles cross-device sync automatically
 
   // Automated Answer with follow-up
   setTimeout(() => {
@@ -628,7 +632,6 @@ function handleQuickInquiry(question, answer) {
     const msgsAfter = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]');
     msgsAfter.push({ id: Date.now(), sender: 'shop', customerName: getCustName(), text: followUp, timestamp: new Date().toISOString() });
     localStorage.setItem(CHAT_KEY, JSON.stringify(msgsAfter));
-    try { new BroadcastChannel('furnicraft_updates').postMessage({ type: 'chat' }); } catch(e) {}
   }, 600);
 }
 
@@ -645,7 +648,7 @@ function sendChat() {
   appendChat('user', msg);
   inp.value = '';
   
-  try { new BroadcastChannel('furnicraft_updates').postMessage({ type: 'chat' }); } catch(e) {}
+  // Supabase realtime handles cross-device sync
 
   // Trigger Chatbot Response
   setTimeout(() => chatbotResponse(msg), 800);
@@ -677,8 +680,7 @@ function chatbotResponse(userMsg) {
   msgsAfter.push({ id: Date.now(), sender: 'shop', customerName: getCustName(), text: finalReply, timestamp: new Date().toISOString() });
   localStorage.setItem(CHAT_KEY, JSON.stringify(msgsAfter));
 
-  // Broadcast bot reply to other tabs
-  try { new BroadcastChannel('furnicraft_updates').postMessage({ type: 'chat' }); } catch(e) {}
+  // Supabase realtime handles sync across devices
 }
 
 /* Badge logic — show unread shop messages */
@@ -972,11 +974,55 @@ function closeNav() {
 /* ══════════════════════════════════════
    INIT
 ══════════════════════════════════════ */
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  /* ── Auth Guard ── */
+  const session = await getSession();
+  if (!session) { window.location.href = 'login.html'; return; }
+  _currentUserId = session.user.id;
+
+  /* ── Populate user info from Supabase ── */
+  const { data: profile } = await getProfile(_currentUserId);
+  if (profile) {
+    const displayName = profile.full_name || session.user.email.split('@')[0];
+    localStorage.setItem('currentUserName', displayName);
+    localStorage.setItem('currentUserEmail', session.user.email);
+    sessionStorage.setItem('username', displayName);
+  }
+
+  /* ── Check if user owns a shop — show dual-view toggle ── */
+  const { data: myShop } = await getMyShop(_currentUserId);
+  const shopToggle = document.getElementById('shopOwnerToggle');
+  if (myShop && shopToggle) {
+    shopToggle.style.display = 'flex';
+    shopToggle.innerHTML = `<i class="fas fa-store"></i> Manage: ${myShop.name}`;
+    shopToggle.onclick = () => window.location.href = 'createshop.html';
+  } else if (!myShop && shopToggle) {
+    shopToggle.style.display = 'flex';
+    shopToggle.innerHTML = '<i class="fas fa-plus-circle"></i> Create a Shop';
+    shopToggle.onclick = () => window.location.href = 'createshop.html';
+  }
+
+  /* ── Load orders from Supabase ── */
+  async function refreshOrders() {
+    const { data } = await getMyOrders(_currentUserId);
+    if (data) _dbOrders = data;
+    renderDashboard();
+    loadNotifs();
+  }
+  await refreshOrders();
+
+  /* ── Subscribe to Supabase Realtime order changes ── */
+  _realtimeOrderChannel = subscribeToOrders('customer_id', _currentUserId, (payload) => {
+    if (payload.eventType === 'UPDATE') {
+      showUpdateToast(payload.new.id, `Order "${payload.new.project_name}" status changed to: ${payload.new.status}`);
+    }
+    refreshOrders();
+  });
+
+  /* ── Sidebar nav ── */
   const menuBtn = document.getElementById('menuBtn');
   const closeBtn = document.getElementById('closeBtn');
   const scrim = document.getElementById('scrim');
-
   if (menuBtn) {
     menuBtn.addEventListener('click', () => {
       const sb = document.getElementById('sidebar');
@@ -988,50 +1034,46 @@ document.addEventListener('DOMContentLoaded', () => {
   if (closeBtn) closeBtn.addEventListener('click', closeNav);
   if (scrim) scrim.addEventListener('click', closeNav);
 
+  /* ── Greeting pill ── */
   const name = getUserName();
   const greetingEl = document.getElementById('greetingPill');
   if (name && greetingEl) greetingEl.textContent = `Welcome, ${name.split(' ')[0]}!`;
 
-  renderDashboard();
   updateTemplateCard();
   renderQuickQuestions();
-  loadNotifs(); // Initial load
-  setInterval(renderDashboard, 3000);   // poll for updates from export_area
-  setInterval(checkUnread, 4000);    // poll chat badge
-  setInterval(loadNotifs, 5000);     // poll notifications hub
-
-  // Real-time update listener
-  try {
-    const bc = new BroadcastChannel('furnicraft_updates');
-    bc.onmessage = (ev) => {
-      if (ev.data && (ev.data.type === 'order' || ev.data.type === 'order_update')) {
-        renderDashboard();
-        loadNotifs();
-      }
-    };
-  } catch(e) {}
+  setInterval(checkUnread, 4000);
+  setInterval(loadNotifs, 5000);
 
   const chatInp = document.getElementById('chatInput');
-  if (chatInp) {
-    chatInp.addEventListener('keydown', e => {
-      if (e.key === 'Enter') sendChat();
-    });
-  }
+  if (chatInp) chatInp.addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
 });
 
 /* ── expose FurniCraft helper for craft.html compatibility ── */
 window.FurniCraft = {
-  saveOrder(order) {
+  async saveOrder(order) {
+    /* Try Supabase first, fall back to localStorage */
+    if (_currentUserId && sessionStorage.getItem('selectedShopId') && sessionStorage.getItem('selectedShopId') !== '0') {
+      const { data, error } = await createOrder({
+        shop_id: sessionStorage.getItem('selectedShopId'),
+        project_name: order.projectName || 'Custom Furniture',
+        customization_details: order,
+        total_price: parseFloat(String(order.estimated || '0').replace(/[^0-9.]/g, '')) || 0,
+        status: 'pending'
+      });
+      if (!error && data) return data.id;
+    }
+    /* Fallback: localStorage */
     const key = 'order_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
     localStorage.setItem(key, JSON.stringify({ ...order, placedAt: new Date().toISOString() }));
     return key;
   },
-  updateOrderStatus(key, status) {
+  async updateOrderStatus(key, status) {
+    /* Try Supabase update (UUID keys) */
+    if (/^[0-9a-f-]{36}$/.test(String(key))) {
+      await updateOrder(key, { status });
+      return;
+    }
     try { const o = JSON.parse(localStorage.getItem(key)); if (o) { o.status = status; localStorage.setItem(key, JSON.stringify(o)); } } catch (e) { }
   },
-  getAllOrders() {
-    return Object.keys(localStorage).filter(k => k.startsWith('order_'))
-      .map(k => { try { return { key: k, ...JSON.parse(localStorage.getItem(k)) }; } catch (e) { return null; } })
-      .filter(Boolean).sort((a, b) => new Date(b.placedAt || 0) - new Date(a.placedAt || 0));
-  }
+  getAllOrders() { return getAllTx(); }
 };

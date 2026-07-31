@@ -45,7 +45,7 @@
       </div>
       <div class="greeting-pill" id="greetingPill">Welcome</div>
       <button onclick="openProfileModal()" style="background:transparent; border:1px solid #B26A38; color:#B26A38; padding:8px 18px; border-radius:30px; cursor:pointer; font-weight:600; font-size:1.05rem; transition:0.3s;" onmouseover="this.style.background='#B26A38'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#B26A38';"><i class="fas fa-user-edit"></i> Profile</button>
-      <button onclick="sessionStorage.clear(); window.location.href='logout.html';" style="background:transparent; border:1px solid #B26A38; color:#B26A38; padding:8px 18px; border-radius:30px; cursor:pointer; font-weight:600; font-size:1.05rem; transition:0.3s;" onmouseover="this.style.background='#B26A38'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#B26A38';"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      <button onclick="authSignOut()" style="background:transparent; border:1px solid #B26A38; color:#B26A38; padding:8px 18px; border-radius:30px; cursor:pointer; font-weight:600; font-size:1.05rem; transition:0.3s;" onmouseover="this.style.background='#B26A38'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#B26A38';"><i class="fas fa-sign-out-alt"></i> Logout</button>
     </div>
   </header>
 
@@ -61,7 +61,7 @@
       <a href="shop.html" class="nav-item"><i class="fas fa-store"></i> Select a Furniture Shop</a>
       <a href="#" class="nav-item" id="navTemplates" onclick="navToTemplates(event)"><i class="fas fa-images"></i> <span
           id="navTemplatesLabel">Pre-made Templates</span></a>
-      <a href="createshop.html" class="nav-item"><i class="fas fa-hammer"></i> Create a Shop</a>
+      <button id="shopOwnerToggle" class="nav-item" style="display:none; background:rgba(178,106,56,0.12); border:none; color:#B26A38; font-weight:700; cursor:pointer; text-align:left; width:100%; border-radius:10px;"><i class="fas fa-plus-circle"></i> Create a Shop</button>
       <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
       <a href="#" class="nav-item" onclick="openChat(event)"><i class="fas fa-comments"></i> Live Chat</a>
     </div>
@@ -259,6 +259,8 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
   <script src="js/main.js"></script>
 </body>
 

@@ -43,19 +43,15 @@
 
   <!-- ══ SIGN IN PANEL ══ -->
   <div class="panel active" id="panelLogin">
-    <div class="gmail-note">
-      <i class="fab fa-google"></i>
-      <span>Only <strong>@gmail.com</strong> addresses are accepted for authentication.</span>
-    </div>
+
 
     <div class="alert alert-error hidden" id="loginAlert"><i class="fas fa-circle-exclamation"></i><span id="loginAlertMsg"></span></div>
 
     <div class="field">
       <label>Email Address</label>
       <i class="fas fa-envelope field-icon"></i>
-      <input type="email" id="loginEmail" placeholder="yourname@gmail.com" autocomplete="email"
+      <input type="email" id="loginEmail" placeholder="yourname@email.com" autocomplete="email"
              oninput="validateEmail(this,'loginEmailHint')" onblur="validateEmail(this,'loginEmailHint')">
-      <span class="gmail-badge">EMAIL</span>
     </div>
     <div class="hint" id="loginEmailHint"></div>
 
@@ -77,17 +73,14 @@
       <a href="#" style="font-size:.82rem;color:var(--wood);text-decoration:none;" onclick="showForgot(event)">Forgot password?</a>
     </div>
 
-    <button class="btn" id="loginBtn" onclick="handleLogin()">
-      <i class="fas fa-paper-plane" style="margin-right:8px;"></i>Send Verification Code
+    <button class="btn" id="loginSubmitBtn" onclick="handleLogin()">
+      <i class="fas fa-sign-in-alt" style="margin-right:8px;"></i>Sign In
     </button>
   </div>
 
   <!-- ══ SIGN UP PANEL ══ -->
   <div class="panel" id="panelSignup">
-    <div class="gmail-note">
-      <i class="fab fa-google"></i>
-      <span>Sign up requires a valid <strong>@gmail.com</strong> address. No other providers accepted.</span>
-    </div>
+
 
     <div class="alert alert-error hidden" id="signupAlert"><i class="fas fa-circle-exclamation"></i><span id="signupAlertMsg"></span></div>
 
@@ -102,9 +95,8 @@
     <div class="field" style="margin-top:.9rem;">
       <label>Email Address</label>
       <i class="fas fa-envelope field-icon"></i>
-      <input type="email" id="signupEmail" placeholder="yourname@gmail.com" autocomplete="email"
+      <input type="email" id="signupEmail" placeholder="yourname@email.com" autocomplete="email"
              oninput="validateEmail(this,'signupEmailHint')" onblur="validateEmail(this,'signupEmailHint')">
-      <span class="gmail-badge">EMAIL</span>
     </div>
     <div class="hint" id="signupEmailHint"></div>
 
@@ -141,68 +133,6 @@
     </div>
     <div class="hint" id="matchHint"></div>
 
-    <!-- ─── ID & Face Verification ─── -->
-    <div style="margin-top: 1.5rem; padding: 1.2rem; background: rgba(122,78,45,0.04); border: 1px solid rgba(122,78,45,0.15); border-radius: 12px;">
-      <h4 style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--wood); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
-        <i class="fas fa-id-card"></i> Identity Verification
-      </h4>
-      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.4;">
-        To maintain a secure marketplace, we require a valid ID and face verification for all new accounts.
-      </p>
-
-      <div class="field" style="margin-bottom: 1rem;">
-        <label>Upload Valid ID</label>
-        <div style="position: relative; display: flex; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; transition: 0.3s; cursor: pointer;" onclick="document.getElementById('signupIdUpload').click()">
-          <i class="fas fa-id-badge" style="color: var(--wood); font-size: 1.2rem; margin-right: 12px;"></i>
-          <span id="signupIdLabel" style="font-size: 0.9rem; color: var(--text-muted); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Choose file (JPG, PNG)</span>
-          <button type="button" style="background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 0.75rem; font-weight: 600; color: var(--wood); pointer-events: none;">Browse</button>
-          <input type="file" id="signupIdUpload" accept="image/*" style="display: none;" onchange="updateFileLabel('signupIdUpload', 'signupIdLabel'); validateSignupForm()">
-        </div>
-      </div>
-
-      <div class="field" id="faceCaptureContainer">
-        <label>Face Verification (Live Selfie)</label>
-        
-        <!-- Pre-capture State -->
-        <div id="facePreCapture" style="position: relative; display: flex; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; transition: 0.3s; cursor: pointer;" onclick="startCamera()">
-          <i class="fas fa-camera" style="color: var(--wood); font-size: 1.2rem; margin-right: 12px;"></i>
-          <span style="font-size: 0.9rem; color: var(--text-muted); flex: 1;">Tap to start live camera</span>
-          <button type="button" style="background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 0.75rem; font-weight: 600; color: var(--wood); pointer-events: none;">Start</button>
-        </div>
-
-        <!-- Camera Active State -->
-        <div id="faceCameraActive" style="display: none; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; flex-direction: column; align-items: center;">
-          <video id="faceVideo" style="width: 100%; height: 200px; border-radius: 8px; background: #000; object-fit: cover;" autoplay playsinline></video>
-          <div style="display: flex; gap: 8px; width: 100%; margin-top: 8px;">
-            <button type="button" onclick="stopCamera()" style="flex: 1; padding: 8px; background: #fff; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); cursor: pointer;">Cancel</button>
-            <button type="button" onclick="captureSelfie()" style="flex: 2; padding: 8px; background: var(--wood); border: none; border-radius: 8px; font-size: 0.85rem; color: #fff; font-weight: 600; cursor: pointer;"><i class="fas fa-camera"></i> Capture</button>
-          </div>
-        </div>
-
-        <!-- AI Scanning State -->
-        <div id="faceScanning" style="display: none; background: #fff; border: 1px solid #3b82f6; border-radius: 12px; padding: 15px; flex-direction: column; align-items: center; box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);">
-          <i class="fas fa-circle-notch fa-spin" style="font-size: 2.5rem; color: #3b82f6; margin-bottom: 10px;"></i>
-          <span style="font-size: 0.95rem; color: var(--text-dark); font-weight: 600; font-family: 'Playfair Display', serif;">AI Biometric Scan in Progress...</span>
-          <span style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Analyzing facial vectors against Valid ID</span>
-        </div>
-
-        <!-- Post-capture State -->
-        <div id="facePostCapture" style="display: none; align-items: center; background: rgba(39, 174, 96, 0.06); border: 1px solid rgba(39, 174, 96, 0.3); border-radius: 12px; padding: 8px 12px;">
-          <i class="fas fa-check-circle" style="color: var(--success); font-size: 1.2rem; margin-right: 12px;"></i>
-          <span style="font-size: 0.9rem; color: var(--success); flex: 1; font-weight: 600;">AI Match: Verified Successfully</span>
-          <button type="button" onclick="retakeSelfie()" style="background: transparent; border: none; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; text-decoration: underline;">Retake</button>
-          <canvas id="faceCanvas" style="display: none;"></canvas>
-        </div>
-
-        <!-- Error State -->
-        <div id="faceErrorCapture" style="display: none; align-items: center; background: rgba(239, 68, 68, 0.06); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 8px 12px;">
-          <i class="fas fa-exclamation-triangle" style="color: var(--danger); font-size: 1.2rem; margin-right: 12px;"></i>
-          <span style="font-size: 0.85rem; color: var(--danger); flex: 1; font-weight: 600;">AI Match Error: Face not clearly matched.</span>
-          <button type="button" onclick="retakeSelfie()" style="background: transparent; border: none; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; text-decoration: underline;">Retake</button>
-        </div>
-      </div>
-    </div>
-
     <div class="terms-row" style="margin-top:1rem;">
       <input type="checkbox" id="tosCheck" onchange="validateSignupForm()">
       <span>I have read and agree to the
@@ -212,50 +142,11 @@
     </div>
 
     <button class="btn" id="signupBtn" disabled onclick="handleSignup()">
-      <i class="fas fa-paper-plane" style="margin-right:8px;"></i>Send Verification Code
+      <i class="fas fa-user-plus" style="margin-right:8px;"></i>Create Account
     </button>
   </div>
 
-  <!-- ══ OTP PANEL ══ -->
-  <div class="panel" id="panelOtp">
-    <div class="otp-label">
-      <div style="font-size:2.2rem;margin-bottom:.4rem;">📧</div>
-      <h3>Check Your Email</h3>
-      <p>We sent a 6-digit code to<br><strong id="otpTarget" style="color:var(--wood);">—</strong></p>
-      <p style="margin-top:6px;font-size:.78rem;color:var(--text-muted);">
-        <i class="fas fa-shield-halved" style="color:var(--wood);margin-right:3px;"></i>
-        Code expires in <span class="timer" id="timerDisplay">05:00</span>
-      </p>
-    </div>
 
-    <div class="alert alert-error hidden" id="otpAlert"><i class="fas fa-circle-exclamation"></i><span id="otpAlertMsg"></span></div>
-
-    <div class="otp-wrap" id="otpWrap">
-      <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
-      <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
-      <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
-      <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
-      <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
-      <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]">
-    </div>
-
-    <div class="otp-actions">
-      <span onclick="pasteDemo()"><i class="fas fa-wand-magic-sparkles" style="margin-right:4px;"></i>Fill demo code</span>
-      <span onclick="toggleAllOtp()"><i class="fas fa-eye" id="otpEyeIcon" style="margin-right:4px;"></i>Show / Hide</span>
-    </div>
-
-    <button class="btn" id="verifyBtn" onclick="verifyOtp()">
-      <i class="fas fa-check-circle" style="margin-right:8px;"></i>Verify Code
-    </button>
-
-    <div class="resend" id="resendRow">
-      Didn't receive it? <b id="resendBtn" onclick="resendOtp()">Resend Code</b>
-    </div>
-
-    <button class="btn btn-outline" onclick="backToForm()">
-      <i class="fas fa-arrow-left" style="margin-right:6px;"></i>Change Email
-    </button>
-  </div>
 
   <!-- ══ SUCCESS PANEL ══ -->
   <div class="panel" id="panelSuccess">
@@ -292,23 +183,11 @@
       </div>
 
       <div class="tos-section">
-        <h3><i class="fab fa-google"></i> 2. Email Authentication Requirement</h3>
-        <p>FurniCraft exclusively accepts <strong>@gmail.com</strong> addresses for account registration and authentication. This policy:</p>
+        <h3><i class="fas fa-envelope"></i> 2. Email &amp; Account Security</h3>
+        <p>FurniCraft accepts any valid email address for account registration. You are responsible for maintaining access to the email address linked to your account. You agree to:</p>
         <ul>
-          <li>Ensures deliverability of security codes and system notifications</li>
-          <li>Reduces fraudulent account creation</li>
-          <li>Is enforced at the technical level — no exceptions are made</li>
-        </ul>
-        <p>You are responsible for maintaining access to the Email address linked to your account.</p>
-      </div>
-
-      <div class="tos-section">
-        <h3><i class="fas fa-shield-halved"></i> 3. Account Security &amp; OTP</h3>
-        <p>FurniCraft uses one-time passwords (OTP) sent to your Email as a second layer of verification. You agree to:</p>
-        <ul>
-          <li>Never share your OTP with anyone, including FurniCraft staff</li>
-          <li>Report suspicious login attempts immediately to support</li>
           <li>Keep your password unique and never reuse it across other services</li>
+          <li>Report suspicious login attempts immediately to support</li>
           <li>Log out from shared or public devices after each session</li>
         </ul>
       </div>
@@ -375,6 +254,8 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
 <script src="js/login.js"></script>
 </body>
 </html>
