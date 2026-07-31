@@ -1,5 +1,8 @@
 {
   "version": 2,
   "cleanUrls": true,
-  "framework": null
+  "framework": null,
+  "routes": [
+    { "src": "^/$", "dest": "/index.html" }
+  ]
 }
