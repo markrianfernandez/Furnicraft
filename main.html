@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FurniCraft — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ─── Header ─── -->
+  <header>
+    <div class="header-left">
+      <button class="menu-btn" onclick="history.back()" title="Go Back"><i class="fas fa-arrow-left"></i></button>
+      <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+      <div class="logo"><img src="images/logo-mark.svg" alt="FurniCraft Logo" style="height: 1.3em; width: auto; object-fit: contain; margin-right: 8px; vertical-align: middle; position: relative; bottom: 2px;">FurniCraft</div>
+    </div>
+    <div style="display:flex; align-items:center; gap:25px;">
+      <div style="position:relative; cursor:pointer;" onclick="toggleNotifs()">
+        <i class="fas fa-bell" style="color:var(--text); font-size:1.6rem;"></i>
+        <div class="notif-badge" id="notifBadgeMain" style="transform: scale(1.3); transform-origin: top right;">0</div>
+        
+        <!-- Notif Dropdown -->
+        <div id="notifDropdown" style="display:none; position:absolute; top:45px; right:0; width:320px; background:#fff; border-radius:12px; box-shadow:0 15px 50px rgba(0,0,0,0.15); z-index:1000; border:1px solid var(--border); overflow:hidden; animation: slideup 0.2s ease-out;">
+            <div style="padding:15px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:#fdfcfb;">
+                <h4 style="margin:0; font-size:1.1rem; color:var(--text); font-family:'Playfair Display', serif;">Notifications</h4>
+                <button onclick="markAllRead(event)" style="background:none; border:none; color:var(--accent); font-size:0.85rem; font-weight:700; cursor:pointer;">Mark all as read</button>
+            </div>
+            <div id="notifList" style="max-height:400px; overflow-y:auto;">
+                <!-- Notifs here -->
+            </div>
+            <div style="padding:12px; text-align:center; border-top:1px solid var(--border); background:#faf8f5;">
+                <a href="#" style="text-decoration:none; color:var(--muted); font-size:0.85rem; font-weight:600;">View All Activity</a>
+            </div>
+        </div>
+      </div>
+      <div class="greeting-pill" id="greetingPill">Welcome</div>
+      <button onclick="openProfileModal()" style="background:transparent; border:1px solid #B26A38; color:#B26A38; padding:8px 18px; border-radius:30px; cursor:pointer; font-weight:600; font-size:1.05rem; transition:0.3s;" onmouseover="this.style.background='#B26A38'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#B26A38';"><i class="fas fa-user-edit"></i> Profile</button>
+      <button onclick="sessionStorage.clear(); window.location.href='logout.html';" style="background:transparent; border:1px solid #B26A38; color:#B26A38; padding:8px 18px; border-radius:30px; cursor:pointer; font-weight:600; font-size:1.05rem; transition:0.3s;" onmouseover="this.style.background='#B26A38'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#B26A38';"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </header>
+
+  <!-- ─── Sidebar ─── -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="logo"><img src="images/logo-mark.svg" alt="FurniCraft Logo" style="height: 1.3em; width: auto; object-fit: contain; margin-right: 8px; vertical-align: middle; position: relative; bottom: 2px;">FurniCraft</div>
+      <button class="close-btn" id="closeBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="nav-links">
+      <a href="craft.html" class="nav-item"><i class="fas fa-tools"></i> Craft a Furniture</a>
+      <a href="export_area.html" class="nav-item"><i class="fas fa-file-export"></i> Export Area</a>
+      <a href="shop.html" class="nav-item"><i class="fas fa-store"></i> Select a Furniture Shop</a>
+      <a href="#" class="nav-item" id="navTemplates" onclick="navToTemplates(event)"><i class="fas fa-images"></i> <span
+          id="navTemplatesLabel">Pre-made Templates</span></a>
+      <a href="createshop.html" class="nav-item"><i class="fas fa-hammer"></i> Create a Shop</a>
+      <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+      <a href="#" class="nav-item" onclick="openChat(event)"><i class="fas fa-comments"></i> Live Chat</a>
+    </div>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ─── Main ─── -->
+  <main>
+    <div class="page-title">
+      <div id="shopStatusTag" style="display:none; margin-bottom: 12px;"></div>
+      <h1>Your Dashboard</h1>
+      <p>Track your active orders and production status, or start a new craft.</p>
+    </div>
+
+    <div class="grid">
+      <!-- HEADERS ROW -->
+      <h2 class="col-header" style="grid-column: 1;">Your Orders</h2>
+      <h2 class="col-header" style="grid-column: 2;">Quick Actions</h2>
+      <h2 class="col-header" style="grid-column: 3;">Design Gallery</h2>
+
+      <!-- COLUMN 1: ORDERS (grid-row: 2) -->
+      <div class="orders-col" style="grid-column: 1; grid-row: 2; display:flex; flex-direction:column; gap:1.4rem;">
+        <!-- Current / Pending -->
+        <div class="card">
+          <div class="card-head">
+            <h3><i class="fas fa-box-open"></i> Current Orders <span class="badge-count" id="pendingCount" style="display:none"></span></h3>
+          </div>
+          <div class="card-content">
+            <div id="currentOrders">
+              <div class="empty">No active orders yet.</div>
+            </div>
+            <div id="ordersPagination" class="pagination" style="display:none"></div>
+          </div>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="card">
+          <div class="card-head">
+            <h3><i class="fas fa-receipt"></i> Transactions <span class="badge-count" id="txCount" style="display:none"></span></h3>
+            <button class="btn-clear" id="clearBtn" style="display:none" onclick="clearHistory()"><i class="fas fa-trash-alt"></i> Clear</button>
+          </div>
+          <div id="txHistory">
+            <div class="empty">No previous transactions.</div>
+          </div>
+          <button class="btn-view-all" id="viewAllBtn" style="display:none" onclick="openTxModal()">
+            <i class="fas fa-table-list"></i> View All Transactions
+          </button>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: CRAFT (grid-row: 2) -->
+      <div style="grid-column: 2; grid-row: 2;">
+        <div class="action-card" onclick="location.href='craft.html'">
+          <div class="action-icon"><i class="fas fa-tools"></i></div>
+          <h2>Craft a Furniture</h2>
+          <p>Customize and create your own furniture designs from scratch with our 3D builder.</p>
+          <button class="action-btn">Start Crafting</button>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: TEMPLATES (grid-row: 2) -->
+      <div style="grid-column: 3; grid-row: 2;">
+        <div class="action-card" id="templateCard" onclick="goToTemplates()">
+          <div class="action-icon" id="templateIcon"><i class="fas fa-store"></i></div>
+          <h2 id="templateTitle">View Templates</h2>
+          <p id="templateDesc">Select a furniture shop in Shop Selection to browse that shop's pre-made 3D furniture designs.</p>
+          <button class="action-btn" id="templateBtn">Browse Templates</button>
+          <div class="no-shop-notice" id="noShopNotice">
+            <i class="fas fa-lock"></i> Select a shop first
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- ══════════════════════════════════════
+     FULL TRANSACTION MODAL
+══════════════════════════════════════ -->
+  <div class="modal-scrim" id="txModalScrim" onclick="closeTxModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2><i class="fas fa-table-list"></i> All Transactions</h2>
+        <button class="modal-close" onclick="closeTxModal()"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-toolbar">
+        <button class="filter-btn active" data-filter="all" onclick="filterTx(this)">All</button>
+        <button class="filter-btn" data-filter="pending" onclick="filterTx(this)">Pending</button>
+        <button class="filter-btn" data-filter="in_progress" onclick="filterTx(this)">In Progress</button>
+        <button class="filter-btn" data-filter="completed" onclick="filterTx(this)">Completed</button>
+        <button class="filter-btn" data-filter="declined" onclick="filterTx(this)">Declined</button>
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" class="search-box" id="txSearch" placeholder="Search…" oninput="renderTxTable()">
+        </div>
+      </div>
+      <div class="modal-body">
+        <table class="tx-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Shop</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Ref #</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+        <div class="no-results" id="txNoResults" style="display:none">No transactions found.</div>
+      </div>
+      <div class="modal-footer">
+        <span id="txFooterCount">— items</span>
+        <button class="btn-clear" onclick="clearHistory(true)"><i class="fas fa-trash-alt"></i> Clear Completed</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+     LIVE CHAT MODAL  (mirrors export_area)
+══════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════
+     SPECIFICATIONS MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-scrim" id="specModalScrim" onclick="closeSpecModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2><i class="fas fa-sliders-h"></i> Order Specifications</h2>
+        <button class="modal-close" onclick="closeSpecModal()"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="specContent">
+        <!-- Content injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Zoom Overlay -->
+  <div id="imageZoom" class="image-zoom-overlay" onclick="this.classList.remove('open')">
+    <i class="fas fa-times" style="position:absolute; top:2rem; right:2rem; color:white; font-size:2rem; cursor:pointer;" onclick="document.getElementById('imageZoom').classList.remove('open')"></i>
+    <img id="zoomedImg" src="" alt="Zoomed View">
+  </div>
+
+
+  <div class="chat-scrim" id="chatScrim" onclick="closeChatOnScrim(event)">
+    <div class="chat-panel" onclick="event.stopPropagation()">
+      <div class="chat-panel-head">
+        <div>
+          <h3><i class="fas fa-comments" style="margin-right:8px;"></i>Shop Live Chat</h3>
+          <div class="chat-online"><i class="fas fa-circle" style="font-size:.5rem;"></i> Online</div>
+        </div>
+        <button class="chat-panel-close" onclick="closeChat()"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="chat-shop-row" id="chatShopLabel">
+        <i class="fas fa-store"></i> Connected to: <strong id="chatShopName">—</strong>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      
+      <!-- Quick Inquiry Box -->
+      <div id="quickInquiryBox" style="padding: 0.8rem 1.2rem; display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border); background: #fff; flex-shrink: 0;"></div>
+
+      <div class="chat-input-row">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Type a message…">
+        <button class="btn-send" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating chat button -->
+  <button class="fab-chat" id="fabChat" onclick="openChat()" title="Open Live Chat">
+    <i class="fas fa-comments"></i>
+    <span class="fab-badge" id="fabBadge"></span>
+  </button>
+  <!-- Profile Modal -->
+  <div id="profileModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:10000; align-items:center; justify-content:center;">
+    <div style="background:#fff; width:90%; max-width:400px; border-radius:12px; padding:25px; box-shadow:0 20px 40px rgba(0,0,0,0.2); position:relative; animation: slideup 0.3s ease-out;">
+      <button onclick="closeProfileModal()" style="position:absolute; top:15px; right:15px; background:none; border:none; font-size:1.2rem; color:#7A6960; cursor:pointer;"><i class="fas fa-times"></i></button>
+      <h3 style="font-family:'Playfair Display', serif; font-size:1.5rem; color:#2A1B14; margin-top:0; margin-bottom:20px;">Edit Profile</h3>
+      
+      <div style="margin-bottom:15px;">
+        <label style="display:block; font-size:0.85rem; color:#2A1B14; margin-bottom:6px; font-weight:600;">Mobile Number</label>
+        <input type="text" id="profileMobile" placeholder="+63 912 345 6789" style="width:100%; padding:12px; border:1px solid #EAE3DE; border-radius:8px; font-family:'Outfit', sans-serif; font-size:0.95rem; outline:none; transition:0.3s;" onfocus="this.style.borderColor='#B26A38'" onblur="this.style.borderColor='#EAE3DE'">
+        <div style="font-size:0.75rem; color:#10b981; margin-top:6px; display:flex; align-items:center; gap:5px;"><i class="fas fa-check-circle"></i> Enabled for SMS Notifications</div>
+      </div>
+      
+      <div style="margin-bottom:25px;">
+        <label style="display:block; font-size:0.85rem; color:#2A1B14; margin-bottom:6px; font-weight:600;">Birthday</label>
+        <input type="date" id="profileBday" style="width:100%; padding:12px; border:1px solid #EAE3DE; border-radius:8px; font-family:'Outfit', sans-serif; font-size:0.95rem; outline:none; transition:0.3s;" onfocus="this.style.borderColor='#B26A38'" onblur="this.style.borderColor='#EAE3DE'">
+      </div>
+      
+      <button onclick="saveProfile()" style="width:100%; padding:12px; background:#B26A38; color:#fff; border:none; border-radius:8px; font-family:'Outfit', sans-serif; font-weight:600; font-size:1rem; cursor:pointer; box-shadow:0 4px 10px rgba(178,106,56,0.3); transition:0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Save Changes</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

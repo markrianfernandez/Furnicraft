@@ -1,0 +1,588 @@
+/* =========================================================
+   FurniCraft — Front Page Styles
+   ========================================================= */
+
+:root {
+    --bg-base: #F9F7F4;
+    --bg-glass: rgba(255, 255, 255, 0.6);
+    --accent-primary: #8B5A2B;
+    --accent-hover: #724921;
+    --accent-glow: rgba(139, 90, 43, 0.4);
+    --text-dark: #1F1915;
+    --text-muted: #6B5B53;
+    --border-light: rgba(139, 90, 43, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Subtle textured grain across the bg */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="100" y2="100" stroke="%23000000" stroke-width="0.3" opacity="0.02"/><line x1="0" y1="100" x2="100" y2="0" stroke="%23000000" stroke-width="0.2" opacity="0.015"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* ----- NAVIGATION ----- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    position: relative;
+    z-index: 50;
+    background: transparent;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 4px;
+    transition: opacity 0.3s;
+}
+
+.logo:hover {
+    opacity: 0.8;
+}
+
+/* Was an inline style="" on the logo <img> tag */
+.logo-img {
+    height: 1.3em;
+    width: auto;
+    object-fit: contain;
+    margin-right: 2px;
+    vertical-align: middle;
+    position: relative;
+    bottom: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link:hover {
+    color: var(--accent-primary);
+}
+
+/* Was an inline style="" on the "Shop Application" nav link */
+.nav-link-highlight {
+    color: var(--accent-primary);
+    font-weight: 700;
+}
+
+.nav-link.btn-ghost {
+    border: 1px solid var(--border-light);
+    padding: 10px 24px;
+    border-radius: 40px;
+    color: var(--text-dark);
+}
+
+.nav-link.btn-ghost:hover {
+    border-color: var(--accent-primary);
+    background: rgba(139, 90, 43, 0.04);
+}
+
+/* ----- HERO SECTION ----- */
+.hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 60px 80px;
+    gap: 80px;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-left {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    animation: slideUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(139, 90, 43, 0.08);
+    border: 1px solid rgba(139, 90, 43, 0.15);
+    border-radius: 30px;
+    color: var(--accent-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+}
+
+.pill-badge i {
+    color: #F59E0B;
+}
+
+.hero-title {
+    font-size: 4.8rem;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
+    margin-bottom: 24px;
+}
+
+.hero-title span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--accent-primary);
+    display: block;
+    margin-top: 4px;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 90%;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.hero-cta-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 48px;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-hover) 100%);
+    color: white;
+    padding: 18px 40px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 10px 30px var(--accent-glow);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    border: none;
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: skewX(-25deg);
+    animation: shine 4s infinite 2s;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    20% {
+        left: 200%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px var(--accent-glow);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--text-dark);
+    padding: 18px 30px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.btn-secondary:hover {
+    background: rgba(139, 90, 43, 0.05);
+}
+
+/* Was an inline style="" on the "Furniture Shop Registration" link */
+.btn-shop-registration {
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+    padding: 16px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.btn-shop-registration:hover {
+    background: rgba(139, 90, 43, 0.06);
+}
+
+.social-proof {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatars {
+    display: flex;
+}
+
+.avatars img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-base);
+    margin-left: -12px;
+    background: #E5D5C5;
+    object-fit: cover;
+}
+
+.avatars img:first-child {
+    margin-left: 0;
+}
+
+.proof-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.stars {
+    color: #F59E0B;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 2px;
+}
+
+/* ----- HERO RIGHT (IMAGE) ----- */
+.hero-right {
+    flex: 1;
+    position: relative;
+    animation: floatUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
+}
+
+.image-wrapper {
+    position: relative;
+    border-radius: 300px 300px 24px 24px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(44, 30, 22, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    height: 650px;
+    width: min(100%, 560px);
+    margin: 0 auto;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    background: var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    border-radius: 300px 300px 24px 24px;
+    pointer-events: none;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.8s ease;
+}
+
+.hero-right:hover .image-wrapper img {
+    transform: scale(1.04);
+}
+
+.floating-card {
+    position: absolute;
+    left: -40px;
+    bottom: 60px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    padding: 20px 24px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    animation: floatBox 6s ease-in-out infinite;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--accent-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.card-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* --- BLURRED SHADOW BLOBS --- */
+.ambient-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.blob-1 {
+    width: 500px;
+    height: 500px;
+    background: #E8D5C4;
+    top: -100px;
+    right: -100px;
+}
+
+.blob-2 {
+    width: 600px;
+    height: 600px;
+    background: #F1E5D8;
+    bottom: -200px;
+    left: -200px;
+}
+
+/* --- LOGO STRIP (PARTNERS) --- */
+.partners {
+    padding: 40px 60px 20px;
+    text-align: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(139, 90, 43, 0.08);
+    animation: slideUp 1s ease 0.6s forwards;
+    opacity: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.partners-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.logos-flex {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    opacity: 0.6;
+    filter: grayscale(100%);
+    transition: opacity 0.3s;
+}
+
+.logos-flex:hover {
+    opacity: 0.8;
+    filter: grayscale(80%);
+}
+
+.logos-flex span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Was an inline style="" on the partner <i> icons */
+.partner-icon {
+    color: var(--accent-primary);
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floatBox {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(1deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@media (max-width: 1100px) {
+    .hero {
+        flex-direction: column;
+        padding-top: 40px;
+        text-align: center;
+        gap: 50px;
+    }
+
+    .hero-left {
+        align-items: center;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+    }
+
+    .hero-subtitle {
+        margin: 0 auto 30px;
+    }
+
+    .hero-cta-group {
+        justify-content: center;
+    }
+
+    .floating-card {
+        left: 20px;
+        bottom: 20px;
+        padding: 16px;
+    }
+
+    .nav-links {
+        display: none;
+        /* simple mobile hiding for this demo */
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+    .image-wrapper {
+        height: 450px;
+        border-radius: 200px 200px 20px 20px;
+    }
+
+    nav,
+    .hero,
+    .partners {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .hero-cta-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+}

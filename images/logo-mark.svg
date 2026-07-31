@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="FurniCraft logo mark">
+  <rect width="200" height="200" rx="44" fill="#F4E8DA"/>
+  <rect x="42" y="58" width="116" height="86" rx="16" fill="#8B5A2B"/>
+  <rect x="56" y="76" width="88" height="20" rx="8" fill="#D8B28A"/>
+  <rect x="72" y="104" width="56" height="24" rx="8" fill="#FFF4E5"/>
+  <rect x="94" y="34" width="12" height="24" rx="6" fill="#5C3A1F"/>
+  <rect x="44" y="142" width="112" height="16" rx="8" fill="#5C3A1F" opacity="0.85"/>
+</svg>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Furniture Shop - FurniCraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="header-left">
+      <button class="back-btn" onclick="window.history.back()">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div class="logo">
+        <img src="images/logo-mark.svg" alt="FurniCraft Logo"
+          style="height: 1.3em; width: auto; object-fit: contain; margin-right: 8px; vertical-align: middle; position: relative; bottom: 2px;">FurniCraft
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="skip-btn" onclick="skipShopSelection()">
+        Skip Shop Selection <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="page-title">
+      <h1>Select a Furniture Shop</h1>
+      <p>Choose a verified furniture maker nationwide or browse our flagship stores to bring your custom design to
+        life.</p>
+    </div>
+
+    <div class="search-filter-wrapper">
+      <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search furniture shops by name...">
+      </div>
+      <button id="nearMeBtn" class="filter-btn">
+        <i class="fas fa-location-crosshairs"></i> Find Near Me
+      </button>
+    </div>
+
+    <div class="shop-grid" id="shopGrid">
+
+      <div class="shop-card" data-is-ppc="true" data-is-flagship="true" data-lat="9.816" data-lng="118.722">
+        <div class="distance-badge"></div>
+        <div class="shop-header">
+          <div class="shop-icon"><i class="fas fa-tree"></i></div>
+          <div>
+            <div class="shop-name">AFMB Valeza Rattan Furniture and Fixtures</div>
+            <div class="location"><i class="fas fa-map-marker-alt"></i> Brgy. Irawan, PPC</div>
+          </div>
+        </div>
+        <div class="section">
+          <span class="section-title">Specialty</span>
+          Heavy solid wood furniture, traditional dining sets.
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+          <span class="section-title">Used Materials</span>
+          <div class="materials">
+            <span class="material-tag">Narra</span>
+            <span class="material-tag">Ipil</span>
+            <span class="material-tag">Dao</span>
+            <span class="material-tag">Guijo</span>
+            <span class="material-tag">Apitong</span>
+            <span class="material-tag">Kamagong</span>
+            <span class="material-tag">Molave</span>
+            <span class="material-tag">Mahogany</span>
+            <span class="material-tag">Tanguile</span>
+            <span class="material-tag">Yakal</span>
+            <span class="material-tag">Walnut</span>
+            <span class="material-tag">Teak</span>
+            <span class="material-tag">Maple</span>
+            <span class="material-tag">Oak</span>
+            <span class="material-tag">Pine</span>
+            <span class="material-tag">Rubber Wood</span>
+            <span class="material-tag">Bamboo</span>
+            <span class="material-tag">Glass</span>
+            <span class="material-tag">Epoxy Resin</span>
+            <span class="material-tag">Rattan</span>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button onclick="selectShop(1,'AFMB Valeza Rattan Furniture and Fixtures')">Select Furniture Shop</button>
+        </div>
+      </div>
+
+      <div class="shop-card" data-is-ppc="false" data-lat="14.975" data-lng="120.638">
+        <div class="distance-badge"></div>
+        <div class="shop-header">
+          <div class="shop-icon"><i class="fas fa-hammer"></i></div>
+          <div>
+            <div class="shop-name">Pampanga Carved Classics</div>
+            <div class="location"><i class="fas fa-map-marker-alt"></i> Betis, Pampanga</div>
+          </div>
+        </div>
+        <div class="section">
+          <span class="section-title">Specialty</span>
+          Intricate, highly detailed hand-carved classical furniture and ornate bed frames.
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+          <span class="section-title">Used Materials</span>
+          <div class="materials">
+            <span class="material-tag">Narra</span>
+            <span class="material-tag">Kamagong</span>
+            <span class="material-tag">Dao</span>
+            <span class="material-tag">Aged Brass</span>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button onclick="selectShop(7,'Pampanga Carved Classics')">Select Furniture Shop</button>
+        </div>
+      </div>
+
+      <div class="shop-card" data-is-ppc="true" data-is-flagship="true" data-lat="9.771" data-lng="118.752">
+        <div class="distance-badge"></div>
+        <div class="shop-header">
+          <div class="shop-icon"><i class="fas fa-chair"></i></div>
+          <div>
+            <div class="shop-name">MariLou Furniture</div>
+            <div class="location"><i class="fas fa-map-marker-alt"></i> Brgy. San Jose, PPC</div>
+          </div>
+        </div>
+        <div class="section">
+          <span class="section-title">Specialty</span>
+          Custom woven tropical furniture, lounge chairs, and resort-style patio sets bent by hand.
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+          <span class="section-title">Used Materials</span>
+          <div class="materials">
+            <span class="material-tag">Rattan</span>
+            <span class="material-tag">Capiz Shell</span>
+            <span class="material-tag">Bamboo</span>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button onclick="selectShop(2,'MariLou Furniture')">Select Furniture Shop</button>
+        </div>
+      </div>
+
+      <div class="shop-card" data-is-ppc="false" data-lat="10.323" data-lng="123.931">
+        <div class="distance-badge"></div>
+        <div class="shop-header">
+          <div class="shop-icon"><i class="fas fa-couch"></i></div>
+          <div>
+            <div class="shop-name">Cebu Rattan Innovations</div>
+            <div class="location"><i class="fas fa-map-marker-alt"></i> Mandaue City, Cebu</div>
+          </div>
+        </div>
+        <div class="section">
+          <span class="section-title">Specialty</span>
+          Export-quality modern rattan weaves integrated with sleek steel frames for luxury homes.
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+          <span class="section-title">Used Materials</span>
+          <div class="materials">
+            <span class="material-tag">Teak</span>
+            <span class="material-tag">Rattan</span>
+            <span class="material-tag">Brushed Steel</span>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button onclick="selectShop(8,'Cebu Rattan Innovations')">Select Furniture Shop</button>
+        </div>
+      </div>
+
+      <div class="shop-card" data-is-ppc="true" data-lat="9.739" data-lng="118.734">
+        <div class="distance-badge"></div>
+        <div class="shop-header">
+          <div class="shop-icon"><i class="fas fa-couch"></i></div>
+          <div>
+            <div class="shop-name">Manalo Upholstery Makers</div>
+            <div class="location"><i class="fas fa-map-marker-alt"></i> Manalo Ext., PPC</div>
+          </div>
+        </div>
+        <div class="section">
+          <span class="section-title">Specialty</span>
+          Custom sofas, sectionals, and cushioned chairs focusing on exact foam cutting and fabric.
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+          <span class="section-title">Used Materials</span>
+          <div class="materials">
+            <span class="material-tag">Walnut</span>
+            <span class="material-tag">Leather</span>
+            <span class="material-tag">Fine Linen</span>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button onclick="selectShop(3,'Manalo Upholstery Makers')">Select Furniture Shop</button>
+        </div>
+      </div>
+
+      <div class="shop-card" data-is-ppc="false" data-lat="14.554" data-lng="121.024">
+        <div class="distance-badge"></div>
+        <div class="shop-header">
+          <div class="shop-icon"><i class="fas fa-cube"></i></div>
+          <div>
+            <div class="shop-name">Manila Modern Metals</div>
+            <div class="location"><i class="fas fa-map-marker-alt"></i> Makati City, Metro Manila</div>
+          </div>
+        </div>
+        <div class="section">
+          <span class="section-title">Specialty</span>
+          Industrial aesthetic, custom metal framing, glass integration, and modern minimalist tables.
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+          <span class="section-title">Used Materials</span>
+          <div class="materials">
+            <span class="material-tag">Black Iron</span>
+            <span class="material-tag">Glass Clear</span>
+            <span class="material-tag">Brushed Steel</span>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button onclick="selectShop(9,'Manila Modern Metals')">Select Furniture Shop</button>
+        </div>
+      </div>
+
+      <div class="shop-card" data-is-ppc="true" data-lat="9.833" data-lng="118.733">
+        <div class="distance-badge"></div>
+        <div class="shop-header">
+          <div class="shop-icon"><i class="fas fa-hammer"></i></div>
+          <div>
+            <div class="shop-name">Sta. Lourdes Cabinetry</div>
+            <div class="location"><i class="fas fa-map-marker-alt"></i> Brgy. Sta. Lourdes, PPC</div>
+          </div>
+        </div>
+        <div class="section">
+          <span class="section-title">Specialty</span>
+          Precision woodworking for modern minimalist pieces, modular kitchen cabinets, and shelving.
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+          <span class="section-title">Used Materials</span>
+          <div class="materials">
+            <span class="material-tag">Maple</span>
+            <span class="material-tag">Marine Plywood</span>
+            <span class="material-tag">Aged Brass</span>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button onclick="selectShop(4,'Sta. Lourdes Cabinetry')">Select Furniture Shop</button>
+        </div>
+      </div>
+
+      <div class="shop-card" data-is-ppc="false" data-lat="7.054" data-lng="125.565">
+        <div class="distance-badge"></div>
+        <div class="shop-header">
+          <div class="shop-icon"><i class="fas fa-tree"></i></div>
+          <div>
+            <div class="shop-name">Davao Hardwood Masters</div>
+            <div class="location"><i class="fas fa-map-marker-alt"></i> Ecoland, Davao City</div>
+          </div>
+        </div>
+        <div class="section">
+          <span class="section-title">Specialty</span>
+          Massive live-edge dining tables and heavy heritage pieces carved from Mindanao Ironwood.
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+          <span class="section-title">Used Materials</span>
+          <div class="materials">
+            <span class="material-tag">Yakal</span>
+            <span class="material-tag">Guijo</span>
+            <span class="material-tag">Molave</span>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button onclick="selectShop(10,'Davao Hardwood Masters')">Select Furniture Shop</button>
+        </div>
+      </div>
+
+      <div class="shop-card" data-is-ppc="true" data-lat="9.728" data-lng="118.751">
+        <div class="distance-badge"></div>
+        <div class="shop-header">
+          <div class="shop-icon"><i class="fas fa-anchor"></i></div>
+          <div>
+            <div class="shop-name">Bancao-Bancao Epoxy Crafters</div>
+            <div class="location"><i class="fas fa-map-marker-alt"></i> Brgy. Bancao-Bancao, PPC</div>
+          </div>
+        </div>
+        <div class="section">
+          <span class="section-title">Specialty</span>
+          Coastal-resilient outdoor furniture and stunning resin river tables built to withstand salt air.
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+          <span class="section-title">Used Materials</span>
+          <div class="materials">
+            <span class="material-tag">Epoxy Resin</span>
+            <span class="material-tag">Terrazzo</span>
+            <span class="material-tag">Walnut</span>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button onclick="selectShop(6,'Bancao-Bancao Epoxy Crafters')">Select Furniture Shop</button>
+        </div>
+      </div>
+
+      <div class="shop-card" data-is-ppc="false" data-lat="16.411" data-lng="120.596">
+        <div class="distance-badge"></div>
+        <div class="shop-header">
+          <div class="shop-icon"><i class="fas fa-pallet"></i></div>
+          <div>
+            <div class="shop-name">Baguio Pine Crafters</div>
+            <div class="location"><i class="fas fa-map-marker-alt"></i> Session Road, Baguio City</div>
+          </div>
+        </div>
+        <div class="section">
+          <span class="section-title">Specialty</span>
+          Rustic, cabin-style furniture and cozy home decor crafted entirely from local pine wood.
+        </div>
+        <div class="section" style="margin-bottom: 0;">
+          <span class="section-title">Used Materials</span>
+          <div class="materials">
+            <span class="material-tag">Pine</span>
+            <span class="material-tag">Maple</span>
+            <span class="material-tag">Varnish</span>
+          </div>
+        </div>
+        <div class="select-btn">
+          <button onclick="selectShop(11,'Baguio Pine Crafters')">Select Furniture Shop</button>
+        </div>
+      </div>
+
+      <div id="noResults" class="no-results">
+        <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 10px; color: #D3CDC9;"></i><br>
+        No furniture shops found matching your search.
+      </div>
+
+    </div>
+
+  </main>
+
+    <div class="tc-modal-scrim" id="tcModal">
+      <div class="tc-modal">
+        <div class="tc-head">
+          <i class="fas fa-file-contract"></i>
+          <h2 id="tcShopName">Shop Policies</h2>
+        </div>
+        <div class="tc-body">
+          <h3 id="tcTitle">Terms and Conditions</h3>
+          <ul class="tc-list" id="tcList">
+            <!-- Dynamic items here -->
+          </ul>
+        </div>
+        <div class="tc-foot">
+          <button class="tc-btn-cancel" onclick="closeTC()">Cancel</button>
+          <button class="tc-btn-agree" id="agreeBtn">Agree & Continue</button>
+        </div>
+      </div>
+    </div>
+
+  <script src="js/shop.js"></script>
+
+</body>
+
+</html>

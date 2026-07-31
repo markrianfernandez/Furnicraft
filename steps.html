@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FurniCraft - Crafting Steps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/steps.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="header-left">
+      <button class="back-btn" onclick="window.history.back()">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div class="logo">
+        <img src="images/logo-mark.svg" alt="FurniCraft Logo" style="height: 1.3em; width: auto; object-fit: contain; margin-right: 8px; vertical-align: middle; position: relative; bottom: 2px;">FurniCraft
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="user-greeting" id="userGreeting">Welcome</div>
+      <button onclick="sessionStorage.clear(); window.location.href='logout.html';" style="background:transparent; border:1px solid #B26A38; color:#B26A38; padding:5px 12px; border-radius:30px; cursor:pointer; font-weight:600; font-size:0.85rem; transition:0.3s;" onmouseover="this.style.background='#B26A38'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color='#B26A38';"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-text">
+      <h1>Crafting Steps</h1>
+      <p>Follow this seamless process to bring your custom furniture concepts to life.</p>
+    </div>
+
+    <div class="slider-wrapper" id="sliderWrapper">
+
+      <div class="slide active">
+        <div class="slide-inner">
+          <div class="icon-ring">
+            <i class="fas fa-store"></i>
+            <div class="step-badge">1</div>
+          </div>
+          <h2>Choose a Shop</h2>
+          <p>Browse our verified network of skilled local craftsmen and furniture shops. Send them your exported design
+            directly to receive quotes and begin the build process.</p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="icon-ring">
+            <i class="fas fa-couch"></i>
+            <div class="step-badge">2</div>
+          </div>
+          <h2>Choose Your Furniture</h2>
+          <p>Select from our wide range of furniture pieces including chairs, tables, sofas, beds, cabinets,
+            bookshelves, desks, and stools. Each foundation is designed for durability.</p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="icon-ring">
+            <i class="fas fa-tree"></i>
+            <div class="step-badge">3</div>
+          </div>
+          <h2>Select Materials</h2>
+          <p>Choose from premium materials like narra wood, mahogany, steel, fabric, and leather. You can use a single
+            material or combine different textures for specific parts.</p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="icon-ring">
+            <i class="fas fa-paint-roller"></i>
+            <div class="step-badge">4</div>
+          </div>
+          <h2>Customize Details</h2>
+          <p>Personalize your furniture with custom color palettes, specialized finishes, exact dimensions, and
+            quantities. Add personal design notes to make the piece truly yours.</p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="icon-ring">
+            <i class="fas fa-cube"></i>
+            <div class="step-badge">5</div>
+          </div>
+          <h2>Export Design</h2>
+          <p>Save your fully customized furniture design as a high-fidelity 3D model or image file. Keep it for personal
+            reference or prepare it for professional crafting.</p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="slide-inner">
+          <div class="icon-ring">
+            <i class="fas fa-handshake"></i>
+            <div class="step-badge">6</div>
+          </div>
+          <h2>Finalize Transaction</h2>
+          <p>Review your final order details, confirm the quote with your chosen craftsman, and complete your secure
+            payment to initiate the build process.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="controls-container">
+      <button class="nav-arrow" id="prevBtn" disabled>
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="progress-track" id="progressTrack">
+        <div class="progress-pill active" data-index="0"></div>
+        <div class="progress-pill" data-index="1"></div>
+        <div class="progress-pill" data-index="2"></div>
+        <div class="progress-pill" data-index="3"></div>
+        <div class="progress-pill" data-index="4"></div>
+        <div class="progress-pill" data-index="5"></div>
+      </div>
+
+      <button class="nav-arrow" id="nextBtn">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="start-btn-container">
+      <button class="start-btn" id="startBtn" onclick="window.location.href='shop.html'">
+        Start Crafting <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+
+  </main>
+
+  <script src="js/steps.js"></script>
+</body>
+
+</html>
